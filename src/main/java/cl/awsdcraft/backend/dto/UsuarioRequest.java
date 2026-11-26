@@ -30,7 +30,8 @@ public class UsuarioRequest {
             message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.")
     private String correo;
 
-    @Size(min = 4, max = 10, message = "La contraseña debe tener entre 4 y 10 caracteres.")
+    // Vacía se acepta: al editar significa "mantener la actual" (al crear, el servicio la exige).
+    @Pattern(regexp = "^$|^.{4,10}$", message = "La contraseña debe tener entre 4 y 10 caracteres.")
     private String password;
 
     private LocalDate fechaNacimiento;

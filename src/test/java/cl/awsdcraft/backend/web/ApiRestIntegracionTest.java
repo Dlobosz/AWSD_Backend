@@ -456,6 +456,39 @@ class ApiRestIntegracionTest {
     }
 
     @Test
+    @DisplayName("al editar un usuario con la contrasena vacia se mantiene la actual")
+    void editarUsuarioSinCambiarContrasena() throws Exception {
+        String admin = "Bearer " + tokenAdmin();
+        String cuerpo = """
+                {"run": "123456785", "nombre": "Clara", "apellidos": "Vidal", "correo": "clara.vidal@duoc.cl",
+                 "password": "%s", "rol": "VENDEDOR", "region": "Region", "comuna": "Comuna", "direccion": "Calle 1"}
+                """;
+        MvcResult creado = mockMvc.perform(post("/api/v1/usuarios")
+                        .header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo.formatted("Clave12")))
+                .andExpect(status().isCreated())
+                .andReturn();
+        long id = json.readTree(creado.getResponse().getContentAsString()).get("id").asLong();
+
+        mockMvc.perform(put("/api/v1/usuarios/" + id)
+                        .header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo.formatted("")))
+                .andExpect(status().isOk());
+
+        token("clara.vidal@duoc.cl", "Clave12");
+
+        mockMvc.perform(post("/api/v1/usuarios")
+                        .header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo.formatted("").replace("123456785", "111111111").replace("clara.vidal", "otra.persona")))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensaje").value(
+                        org.hamcrest.Matchers.containsString("obligatoria")));
+    }
+
+    @Test
     @DisplayName("el resumen de reportes trae los indicadores del dashboard")
     void resumenDeReportes() throws Exception {
         mockMvc.perform(get("/api/v1/reportes/resumen").header("Authorization", "Bearer " + tokenAdmin()))
