@@ -18,6 +18,13 @@ public interface BoletaRepositorio extends JpaRepository<Boleta, Long> {
 
     long countByEstado(EstadoBoleta estado);
 
+    /**
+     * Indica si el producto aparece en alguna boleta, en cualquier estado. Se usa para no
+     * borrar productos que forman parte del historial de ventas.
+     */
+    @Query("select count(d) > 0 from DetalleBoleta d where d.producto.id = :productoId")
+    boolean existeDetalleConProducto(Long productoId);
+
     /** Total vendido: solo cuenta las boletas que siguen vigentes (pagadas o enviadas). */
     @Query("""
             select coalesce(sum(b.total), 0) from Boleta b

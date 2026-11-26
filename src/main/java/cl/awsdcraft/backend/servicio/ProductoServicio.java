@@ -6,6 +6,7 @@ import cl.awsdcraft.backend.dto.ProductoDTO;
 import cl.awsdcraft.backend.dto.ProductoRequest;
 import cl.awsdcraft.backend.excepcion.RecursoNoEncontradoException;
 import cl.awsdcraft.backend.excepcion.ReglaNegocioException;
+import cl.awsdcraft.backend.repositorio.BoletaRepositorio;
 import cl.awsdcraft.backend.repositorio.ProductoRepositorio;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -18,10 +19,13 @@ public class ProductoServicio {
 
     private final ProductoRepositorio productoRepositorio;
     private final CategoriaServicio categoriaServicio;
+    private final BoletaRepositorio boletaRepositorio;
 
-    public ProductoServicio(ProductoRepositorio productoRepositorio, CategoriaServicio categoriaServicio) {
+    public ProductoServicio(ProductoRepositorio productoRepositorio, CategoriaServicio categoriaServicio,
+                            BoletaRepositorio boletaRepositorio) {
         this.productoRepositorio = productoRepositorio;
         this.categoriaServicio = categoriaServicio;
+        this.boletaRepositorio = boletaRepositorio;
     }
 
     /**
@@ -87,8 +91,20 @@ public class ProductoServicio {
         return ProductoDTO.de(producto);
     }
 
+    /**
+     * Elimina un producto que nunca se ha vendido. Si aparece en alguna boleta se rechaza,
+     * porque el detalle de esa boleta lo referencia: para retirarlo de la venta basta con
+     * dejar su stock en 0.
+     */
     public void eliminar(Long id) {
-        productoRepositorio.delete(buscar(id));
+        Producto producto = buscar(id);
+
+        if (boletaRepositorio.existeDetalleConProducto(id)) {
+            throw new ReglaNegocioException("No se puede eliminar " + producto.getNombre()
+                    + " porque aparece en boletas registradas. Para dejar de venderlo, deja su stock en 0.");
+        }
+
+        productoRepositorio.delete(producto);
     }
 
     @Transactional(readOnly = true)

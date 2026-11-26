@@ -1,6 +1,7 @@
 package cl.awsdcraft.backend.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -440,6 +441,47 @@ class ApiRestIntegracionTest {
                         .delete("/api/v1/categorias/1")
                         .header("Authorization", "Bearer " + tokenAdmin()))
                 .andExpect(status().isConflict());
+    }
+
+    @Test
+    @DisplayName("no se puede borrar un producto que ya se vendio: responde 409 y el producto sigue")
+    void productoConVentas() throws Exception {
+        mockMvc.perform(post("/api/v1/boletas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre": "Javier", "apellidos": "Munoz", "correo": "javier.munoz@gmail.com",
+                                 "calle": "Calle 1", "region": "Region", "comuna": "Comuna",
+                                 "metodoPago": "debito",
+                                 "items": [{"productoId": 5, "cantidad": 1}]}
+                                """))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(delete("/api/v1/productos/5").header("Authorization", "Bearer " + tokenAdmin()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensaje").value(
+                        org.hamcrest.Matchers.containsString("aparece en boletas registradas")));
+
+        mockMvc.perform(get("/api/v1/productos/5")).andExpect(status().isOk());
+    }
+
+    @Test
+    @DisplayName("un producto que nunca se vendio se puede borrar")
+    void productoSinVentas() throws Exception {
+        String admin = "Bearer " + tokenAdmin();
+        MvcResult creado = mockMvc.perform(post("/api/v1/productos")
+                        .header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"codigo": "TCL-902", "nombre": "Producto para borrar", "categoriaId": 1,
+                                 "precio": 1000, "stock": 1, "stockCritico": 0, "descripcion": "x"}
+                                """))
+                .andExpect(status().isCreated())
+                .andReturn();
+        long id = json.readTree(creado.getResponse().getContentAsString()).get("id").asLong();
+
+        mockMvc.perform(delete("/api/v1/productos/" + id).header("Authorization", admin))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/v1/productos/" + id)).andExpect(status().isNotFound());
     }
 
     /** Lee el stock actual de un producto desde la propia API. */

@@ -108,11 +108,13 @@ public class ProductoControlador {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Eliminar un producto", description = "Solo el administrador.")
+    @Operation(summary = "Eliminar un producto",
+            description = "Solo el administrador. No se puede eliminar un producto que aparece en boletas.")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Producto eliminado"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
-            @ApiResponse(responseCode = "404", description = "El producto no existe")
+            @ApiResponse(responseCode = "404", description = "El producto no existe"),
+            @ApiResponse(responseCode = "409", description = "El producto tiene ventas registradas")
     })
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         productoServicio.eliminar(id);
