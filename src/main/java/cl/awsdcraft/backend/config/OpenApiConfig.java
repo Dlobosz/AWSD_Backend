@@ -30,21 +30,21 @@ public class OpenApiConfig {
                         .title("API REST AWSDCraft.cl")
                         .version("1.0.0")
                         .description("""
-                                API de la tienda de teclados mecanicos AWSDCraft.cl.
+                                API de la tienda de teclados mecánicos AWSDCraft.cl.
 
-                                Gestiona el catalogo (categorias y productos), los usuarios, las boletas de
+                                Gestiona el catálogo (categorías y productos), los usuarios, las boletas de
                                 compra y los reportes de ventas e inventario.
 
-                                Autenticacion: obten un token en POST /api/v1/auth/login y presiona
-                                "Authorize" para enviarlo en la cabecera Authorization de cada peticion.
+                                Autenticación: obtén un token en POST /api/v1/auth/login y presiona
+                                "Authorize" para enviarlo en la cabecera Authorization de cada petición.
 
-                                Roles: ADMIN (acceso total), VENDEDOR (consulta de productos y ordenes)
+                                Roles: ADMIN (acceso total), VENDEDOR (consulta de productos y órdenes)
                                 y CLIENTE (tienda y sus propias compras).
                                 """)
                         .contact(new Contact()
                                 .name("Equipo AWSDCraft - DSY1104 Desarrollo Fullstack II")
                                 .url("https://github.com/Dlobosz/AWSD_Backend"))
-                        .license(new License().name("Uso academico - Duoc UC")))
+                        .license(new License().name("Uso académico - Duoc UC")))
                 .servers(List.of(new Server().url("/").description("Servidor actual")))
                 .addSecurityItem(new SecurityRequirement().addList(esquema))
                 .components(new Components().addSecuritySchemes(esquema, new SecurityScheme()
@@ -52,6 +52,6 @@ public class OpenApiConfig {
                         .type(SecurityScheme.Type.HTTP)
                         .scheme("bearer")
                         .bearerFormat("JWT")
-                        .description("Pega aqui el accessToken devuelto por /api/v1/auth/login")));
+                        .description("Pega aquí el accessToken devuelto por /api/v1/auth/login")));
     }
 }

@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** CRUD de categorias. La lectura es publica; la gestion es solo del administrador. */
 @RestController
 @RequestMapping("/api/v1/categorias")
-@Tag(name = "Categorias", description = "Categorias del catalogo")
+@Tag(name = "Categorías", description = "Categorías del catálogo")
 public class CategoriaControlador {
 
     private final CategoriaServicio categoriaServicio;
@@ -34,31 +34,31 @@ public class CategoriaControlador {
     }
 
     @GetMapping
-    @Operation(summary = "Listar categorias",
-            description = "Devuelve las categorias con la cantidad de productos de cada una.",
+    @Operation(summary = "Listar categorías",
+            description = "Devuelve las categorías con la cantidad de productos de cada una.",
             security = {})
-    @ApiResponse(responseCode = "200", description = "Listado de categorias")
+    @ApiResponse(responseCode = "200", description = "Listado de categorías")
     public List<CategoriaDTO> listar() {
         return categoriaServicio.listar();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Obtener una categoria por id", security = {})
+    @Operation(summary = "Obtener una categoría por id", security = {})
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Categoria encontrada"),
-            @ApiResponse(responseCode = "404", description = "La categoria no existe")
+            @ApiResponse(responseCode = "200", description = "Categoría encontrada"),
+            @ApiResponse(responseCode = "404", description = "La categoría no existe")
     })
     public CategoriaDTO obtener(@PathVariable Long id) {
         return categoriaServicio.obtener(id);
     }
 
     @GetMapping("/slug/{slug}")
-    @Operation(summary = "Obtener una categoria por slug",
+    @Operation(summary = "Obtener una categoría por slug",
             description = "Usado por la tienda para armar las URLs legibles, por ejemplo /categorias/teclados.",
             security = {})
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Categoria encontrada"),
-            @ApiResponse(responseCode = "404", description = "La categoria no existe")
+            @ApiResponse(responseCode = "200", description = "Categoría encontrada"),
+            @ApiResponse(responseCode = "404", description = "La categoría no existe")
     })
     public CategoriaDTO obtenerPorSlug(@PathVariable String slug) {
         return categoriaServicio.obtenerPorSlug(slug);
@@ -66,12 +66,12 @@ public class CategoriaControlador {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Crear una categoria", description = "Solo el administrador.")
+    @Operation(summary = "Crear una categoría", description = "Solo el administrador.")
     @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Categoria creada"),
-            @ApiResponse(responseCode = "400", description = "Datos invalidos"),
+            @ApiResponse(responseCode = "201", description = "Categoría creada"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
-            @ApiResponse(responseCode = "409", description = "Ya existe una categoria con ese identificador")
+            @ApiResponse(responseCode = "409", description = "Ya existe una categoría con ese identificador")
     })
     public ResponseEntity<CategoriaDTO> crear(@Valid @RequestBody CategoriaRequest peticion) {
         return ResponseEntity.status(HttpStatus.CREATED).body(categoriaServicio.crear(peticion));
@@ -79,11 +79,11 @@ public class CategoriaControlador {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Actualizar una categoria", description = "Solo el administrador.")
+    @Operation(summary = "Actualizar una categoría", description = "Solo el administrador.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Categoria actualizada"),
+            @ApiResponse(responseCode = "200", description = "Categoría actualizada"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
-            @ApiResponse(responseCode = "404", description = "La categoria no existe")
+            @ApiResponse(responseCode = "404", description = "La categoría no existe")
     })
     public CategoriaDTO actualizar(@PathVariable Long id, @Valid @RequestBody CategoriaRequest peticion) {
         return categoriaServicio.actualizar(id, peticion);
@@ -91,13 +91,13 @@ public class CategoriaControlador {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Eliminar una categoria",
-            description = "Solo el administrador y solo si la categoria no tiene productos asociados.")
+    @Operation(summary = "Eliminar una categoría",
+            description = "Solo el administrador y solo si la categoría no tiene productos asociados.")
     @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Categoria eliminada"),
+            @ApiResponse(responseCode = "204", description = "Categoría eliminada"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
-            @ApiResponse(responseCode = "404", description = "La categoria no existe"),
-            @ApiResponse(responseCode = "409", description = "La categoria tiene productos asociados")
+            @ApiResponse(responseCode = "404", description = "La categoría no existe"),
+            @ApiResponse(responseCode = "409", description = "La categoría tiene productos asociados")
     })
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         categoriaServicio.eliminar(id);

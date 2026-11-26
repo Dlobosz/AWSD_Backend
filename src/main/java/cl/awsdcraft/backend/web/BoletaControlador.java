@@ -39,7 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/v1/boletas")
-@Tag(name = "Boletas", description = "Ordenes de compra de la tienda")
+@Tag(name = "Boletas", description = "Órdenes de compra de la tienda")
 public class BoletaControlador {
 
     private final BoletaServicio boletaServicio;
@@ -52,11 +52,11 @@ public class BoletaControlador {
     @Operation(summary = "Registrar una compra",
             description = "Recibe solo el id y la cantidad de cada producto. El backend toma el precio "
                     + "vigente de la base de datos, valida el stock, lo descuenta y numera la boleta. "
-                    + "Funciona con o sin sesion iniciada.",
+                    + "Funciona con o sin sesión iniciada.",
             security = {})
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Boleta registrada"),
-            @ApiResponse(responseCode = "400", description = "Datos del checkout invalidos"),
+            @ApiResponse(responseCode = "400", description = "Datos del checkout inválidos"),
             @ApiResponse(responseCode = "404", description = "Alguno de los productos no existe"),
             @ApiResponse(responseCode = "409", description = "Stock insuficiente")
     })
@@ -70,7 +70,7 @@ public class BoletaControlador {
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'VENDEDOR')")
     @Operation(summary = "Listar todas las boletas",
-            description = "Para el panel de administracion. Admite filtrar por estado.")
+            description = "Para el panel de administración. Admite filtrar por estado.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Listado de boletas"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso")
@@ -87,7 +87,7 @@ public class BoletaControlador {
             description = "Boletas del usuario autenticado, incluidas las que hizo como invitado con su correo.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Listado de compras propias"),
-            @ApiResponse(responseCode = "401", description = "Debes iniciar sesion")
+            @ApiResponse(responseCode = "401", description = "Debes iniciar sesión")
     })
     public List<BoletaDTO> misBoletas(@AuthenticationPrincipal UsuarioDetalles autenticado) {
         return boletaServicio.listarDelUsuario(autenticado.getUsuario());
@@ -124,7 +124,7 @@ public class BoletaControlador {
             @ApiResponse(responseCode = "200", description = "Estado actualizado"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
             @ApiResponse(responseCode = "404", description = "La boleta no existe"),
-            @ApiResponse(responseCode = "409", description = "La transicion de estado no esta permitida")
+            @ApiResponse(responseCode = "409", description = "La transición de estado no está permitida")
     })
     public BoletaDTO cambiarEstado(@PathVariable Long id, @Valid @RequestBody CambioEstadoRequest peticion) {
         return boletaServicio.cambiarEstado(id, peticion.getEstado());
@@ -138,7 +138,7 @@ public class BoletaControlador {
             @ApiResponse(responseCode = "204", description = "Boleta eliminada"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
             @ApiResponse(responseCode = "404", description = "La boleta no existe"),
-            @ApiResponse(responseCode = "409", description = "La boleta esta vigente y no se puede eliminar")
+            @ApiResponse(responseCode = "409", description = "La boleta está vigente y no se puede eliminar")
     })
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         boletaServicio.eliminar(id);

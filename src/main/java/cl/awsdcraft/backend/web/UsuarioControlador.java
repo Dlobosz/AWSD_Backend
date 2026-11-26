@@ -56,11 +56,11 @@ public class UsuarioControlador {
 
     @PostMapping
     @Operation(summary = "Crear un usuario",
-            description = "Permite elegir el rol (ADMIN, VENDEDOR o CLIENTE). La contrasena se guarda cifrada.")
+            description = "Permite elegir el rol (ADMIN, VENDEDOR o CLIENTE). La contraseña se guarda cifrada.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Usuario creado"),
-            @ApiResponse(responseCode = "400", description = "Datos invalidos"),
-            @ApiResponse(responseCode = "409", description = "El RUN o el correo ya existen, o el RUN es invalido")
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
+            @ApiResponse(responseCode = "409", description = "El RUN o el correo ya existen, o el RUN es inválido")
     })
     public ResponseEntity<UsuarioDTO> crear(@Valid @RequestBody UsuarioRequest peticion) {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioServicio.crear(peticion));
@@ -68,11 +68,11 @@ public class UsuarioControlador {
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar un usuario",
-            description = "Si la contrasena viene vacia se mantiene la que ya tenia.")
+            description = "Si la contraseña viene vacía se mantiene la que ya tenía.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Usuario actualizado"),
             @ApiResponse(responseCode = "404", description = "El usuario no existe"),
-            @ApiResponse(responseCode = "409", description = "Datos repetidos o quedaria el sistema sin administrador")
+            @ApiResponse(responseCode = "409", description = "Datos repetidos o quedaría el sistema sin administrador")
     })
     public UsuarioDTO actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequest peticion) {
         return usuarioServicio.actualizar(id, peticion);
@@ -80,7 +80,7 @@ public class UsuarioControlador {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar un usuario",
-            description = "No se puede eliminar al unico administrador ni a un usuario con compras registradas.")
+            description = "No se puede eliminar al único administrador ni a un usuario con compras registradas.")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Usuario eliminado"),
             @ApiResponse(responseCode = "404", description = "El usuario no existe"),

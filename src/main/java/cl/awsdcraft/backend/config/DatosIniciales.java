@@ -52,15 +52,15 @@ public class DatosIniciales {
 
     private void crearUsuarios(UsuarioRepositorio repositorio, PasswordEncoder passwordEncoder) {
         repositorio.save(usuario("190110222", "Diego", "Lobos Ortiz", "diegolobos@gmail.com",
-                "Admin123", Rol.ADMIN, "Region Metropolitana de Santiago", "Santiago",
+                "Admin123", Rol.ADMIN, "Región Metropolitana de Santiago", "Santiago",
                 "Av. Principal 123", passwordEncoder));
 
-        repositorio.save(usuario("156789038", "Camila", "Reyes Perez", "camila.reyes@duoc.cl",
-                "Vende123", Rol.VENDEDOR, "Region de Valparaiso", "Vina del Mar",
-                "Calle Los Alamos 456", passwordEncoder));
+        repositorio.save(usuario("156789038", "Camila", "Reyes Pérez", "camila.reyes@duoc.cl",
+                "Vende123", Rol.VENDEDOR, "Región de Valparaíso", "Viña del Mar",
+                "Calle Los Álamos 456", passwordEncoder));
 
-        repositorio.save(usuario("178234560", "Javier", "Munoz Soto", "javier.munoz@gmail.com",
-                "Clien123", Rol.CLIENTE, "Region del Biobio", "Concepcion",
+        repositorio.save(usuario("178234560", "Javier", "Muñoz Soto", "javier.munoz@gmail.com",
+                "Clien123", Rol.CLIENTE, "Región del Biobío", "Concepción",
                 "Pasaje Las Rosas 789", passwordEncoder));
 
         log.info("Datos iniciales: se crearon 3 usuarios de prueba (administrador, vendedor y cliente).");
@@ -84,15 +84,15 @@ public class DatosIniciales {
 
     private void crearCategorias(CategoriaRepositorio repositorio) {
         repositorio.save(new Categoria("Teclados", "teclados",
-                "Teclados mecanicos armados y listos para usar.", "teclado-87.webp"));
+                "Teclados mecánicos armados y listos para usar.", "teclado-87.webp"));
         repositorio.save(new Categoria("Kits", "kits",
                 "Kits para armar tu propio teclado: case, PCB y plate.", "kit-65-montaje.jpg"));
         repositorio.save(new Categoria("Keycaps", "keycaps",
                 "Sets de teclas en distintos perfiles y colores.", "keycaps-cherry.jpg"));
         repositorio.save(new Categoria("Switches", "switches",
-                "Switches lineales, tactiles y clicky por pack.", "switch-lineal.webp"));
+                "Switches lineales, táctiles y clicky por pack.", "switch-lineal.webp"));
         repositorio.save(new Categoria("Accesorios", "accesorios",
-                "Cables, reposamunecas y herramientas.", "cable-usb-celeste.png"));
+                "Cables, reposamuñecas y herramientas.", "cable-usb-celeste.png"));
 
         log.info("Datos iniciales: se crearon 5 categorias.");
     }
@@ -103,17 +103,17 @@ public class DatosIniciales {
 
         productoRepositorio.save(producto("TCL-001", "Teclado TKL 87 teclas", categorias.get("teclados"),
                 49990, 14, 3, 0, "Red (lineal)",
-                "Teclado mecanico TenKeyLess de 87 teclas, PCB hot-swap, cable USB-C desmontable.",
+                "Teclado mecánico TenKeyLess de 87 teclas, PCB hot-swap, cable USB-C desmontable.",
                 "teclado-87.webp", true));
 
         productoRepositorio.save(producto("TCL-002", "Teclado Full Size 108 teclas", categorias.get("teclados"),
-                54990, 9, 3, 10, "Brown (tactil)",
-                "Layout completo con teclado numerico, retroiluminacion RGB por tecla.",
+                54990, 9, 3, 10, "Brown (táctil)",
+                "Layout completo con teclado numérico, retroiluminación RGB por tecla.",
                 "teclado-fullsize.jpg", false));
 
         productoRepositorio.save(producto("TCL-003", "Teclado 60% Compacto", categorias.get("teclados"),
                 42990, 20, 5, 0, "Blue (clicky)",
-                "El favorito para setups minimalistas: sin numpad, sin fila de funcion.",
+                "El favorito para setups minimalistas: sin numpad, sin fila de función.",
                 "teclado-60.jpg", false));
 
         productoRepositorio.save(producto("TCL-004", "Kit teclado 65% (case + PCB + plate)", categorias.get("kits"),
@@ -133,22 +133,22 @@ public class DatosIniciales {
 
         productoRepositorio.save(producto("TCL-007", "Set Keycaps Primavera Pastel", categorias.get("keycaps"),
                 27990, 18, 5, 20, "N/A",
-                "Edicion tematica en tonos celestes, verdes y crema.",
+                "Edición temática en tonos celestes, verdes y crema.",
                 "keycaps-primavera.webp", true));
 
         productoRepositorio.save(producto("TCL-008", "Pack 90 Switches Lineales", categorias.get("switches"),
                 18500, 40, 10, 0, "Lineal, 45g",
-                "Switches pre-lubricados, ideales para escritura silenciosa y gaming rapido.",
+                "Switches pre-lubricados, ideales para escritura silenciosa y gaming rápido.",
                 "switch-lineal.webp", false));
 
-        productoRepositorio.save(producto("TCL-009", "Pack 90 Switches Tactiles", categorias.get("switches"),
-                19500, 25, 8, 0, "Tactil, 55g",
-                "El punto medio entre lineal y clicky: sientes el punto de actuacion sin ruido.",
+        productoRepositorio.save(producto("TCL-009", "Pack 90 Switches Táctiles", categorias.get("switches"),
+                19500, 25, 8, 0, "Táctil, 55g",
+                "El punto medio entre lineal y clicky: sientes el punto de actuación sin ruido.",
                 "switch-tactil.png", false));
 
-        productoRepositorio.save(producto("TCL-010", "Reposamunecas Ergonomico", categorias.get("accesorios"),
+        productoRepositorio.save(producto("TCL-010", "Reposamuñecas Ergonómico", categorias.get("accesorios"),
                 12990, 22, 6, 0, "N/A",
-                "Espuma viscoelastica forrada en cuero vegano, reduce tension de muneca.",
+                "Espuma viscoelástica forrada en cuero vegano, reduce tensión de muñeca.",
                 "reposamunecas.avif", false));
 
         productoRepositorio.save(producto("TCL-011", "Cable USB-C Coiled Celeste", categorias.get("accesorios"),

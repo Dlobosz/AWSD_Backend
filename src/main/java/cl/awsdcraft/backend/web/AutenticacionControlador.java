@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** Endpoints de autenticacion: inicio de sesion, registro, renovacion y cierre de sesion. */
 @RestController
 @RequestMapping("/api/v1/auth")
-@Tag(name = "Autenticacion", description = "Inicio de sesion, registro y manejo de tokens JWT")
+@Tag(name = "Autenticación", description = "Inicio de sesión, registro y manejo de tokens JWT")
 public class AutenticacionControlador {
 
     private final AutenticacionServicio autenticacionServicio;
@@ -35,14 +35,14 @@ public class AutenticacionControlador {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Iniciar sesion",
-            description = "Valida el correo y la contrasena y devuelve el access token, el refresh token "
+    @Operation(summary = "Iniciar sesión",
+            description = "Valida el correo y la contraseña y devuelve el access token, el refresh token "
                     + "y los datos del usuario.",
             security = {})
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Credenciales correctas"),
             @ApiResponse(responseCode = "400", description = "Faltan datos obligatorios"),
-            @ApiResponse(responseCode = "401", description = "Correo o contrasena incorrectos")
+            @ApiResponse(responseCode = "401", description = "Correo o contraseña incorrectos")
     })
     public AuthResponse login(@Valid @RequestBody LoginRequest peticion) {
         return autenticacionServicio.login(peticion);
@@ -50,7 +50,7 @@ public class AutenticacionControlador {
 
     @PostMapping("/registro")
     @Operation(summary = "Registrar un cliente",
-            description = "Crea una cuenta nueva con rol CLIENTE y devuelve la sesion ya iniciada.",
+            description = "Crea una cuenta nueva con rol CLIENTE y devuelve la sesión ya iniciada.",
             security = {})
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Cuenta creada"),
@@ -74,10 +74,10 @@ public class AutenticacionControlador {
     }
 
     @PostMapping("/logout")
-    @Operation(summary = "Cerrar sesion",
+    @Operation(summary = "Cerrar sesión",
             description = "Revoca el refresh token para que no se pueda volver a usar.",
             security = {})
-    @ApiResponse(responseCode = "204", description = "Sesion cerrada")
+    @ApiResponse(responseCode = "204", description = "Sesión cerrada")
     public ResponseEntity<Void> logout(@Valid @RequestBody TokenRequest peticion) {
         autenticacionServicio.logout(peticion.getRefreshToken());
         return ResponseEntity.noContent().build();
@@ -85,8 +85,8 @@ public class AutenticacionControlador {
 
     @GetMapping("/perfil")
     @Operation(summary = "Perfil del usuario autenticado",
-            description = "Devuelve los datos del usuario dueno del token. El frontend lo usa para "
-                    + "revalidar la sesion al recargar la pagina.",
+            description = "Devuelve los datos del usuario dueño del token. El frontend lo usa para "
+                    + "revalidar la sesión al recargar la página.",
             security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Datos del usuario"),

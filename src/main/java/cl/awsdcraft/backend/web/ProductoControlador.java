@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/v1/productos")
-@Tag(name = "Productos", description = "Catalogo de productos de la tienda")
+@Tag(name = "Productos", description = "Catálogo de productos de la tienda")
 public class ProductoControlador {
 
     private final ProductoServicio productoServicio;
@@ -42,14 +42,14 @@ public class ProductoControlador {
 
     @GetMapping
     @Operation(summary = "Listar productos",
-            description = "Devuelve el catalogo. Admite filtrar por categoria (slug), por texto libre "
-                    + "(nombre o codigo), por destacados o por productos en oferta.",
+            description = "Devuelve el catálogo. Admite filtrar por categoría (slug), por texto libre "
+                    + "(nombre o código), por destacados o por productos en oferta.",
             security = {})
     @ApiResponse(responseCode = "200", description = "Listado de productos")
     public List<ProductoDTO> listar(
-            @Parameter(description = "Slug de la categoria, por ejemplo teclados")
+            @Parameter(description = "Slug de la categoría, por ejemplo teclados")
             @RequestParam(required = false) String categoria,
-            @Parameter(description = "Texto a buscar en el nombre o el codigo")
+            @Parameter(description = "Texto a buscar en el nombre o el código")
             @RequestParam(required = false) String q,
             @Parameter(description = "true para traer solo los productos destacados")
             @RequestParam(required = false) Boolean destacados,
@@ -60,8 +60,8 @@ public class ProductoControlador {
 
     @GetMapping("/criticos")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Productos en stock critico",
-            description = "Productos cuyo stock llego al minimo definido. Solo para el administrador.")
+    @Operation(summary = "Productos en stock crítico",
+            description = "Productos cuyo stock llegó al mínimo definido. Solo para el administrador.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Listado de productos por reponer"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso")
@@ -85,9 +85,9 @@ public class ProductoControlador {
     @Operation(summary = "Crear un producto", description = "Solo el administrador.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Producto creado"),
-            @ApiResponse(responseCode = "400", description = "Datos invalidos"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
-            @ApiResponse(responseCode = "409", description = "El codigo ya existe")
+            @ApiResponse(responseCode = "409", description = "El código ya existe")
     })
     public ResponseEntity<ProductoDTO> crear(@Valid @RequestBody ProductoRequest peticion) {
         return ResponseEntity.status(HttpStatus.CREATED).body(productoServicio.crear(peticion));
@@ -98,7 +98,7 @@ public class ProductoControlador {
     @Operation(summary = "Actualizar un producto", description = "Solo el administrador.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Producto actualizado"),
-            @ApiResponse(responseCode = "400", description = "Datos invalidos"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "403", description = "El rol no tiene permiso"),
             @ApiResponse(responseCode = "404", description = "El producto no existe")
     })

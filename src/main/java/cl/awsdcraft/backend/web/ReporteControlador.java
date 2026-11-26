@@ -26,8 +26,8 @@ public class ReporteControlador {
 
     @GetMapping("/resumen")
     @Operation(summary = "Resumen general",
-            description = "Total vendido, boletas por estado, inventario por categoria, productos mas "
-                    + "vendidos, stock critico y cantidad de usuarios. Alimenta el dashboard y la "
+            description = "Total vendido, boletas por estado, inventario por categoría, productos más "
+                    + "vendidos, stock crítico y cantidad de usuarios. Alimenta el dashboard y la "
                     + "pantalla de reportes.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Resumen generado"),
