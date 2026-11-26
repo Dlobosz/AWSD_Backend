@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -482,6 +483,37 @@ class ApiRestIntegracionTest {
         mockMvc.perform(delete("/api/v1/productos/" + id).header("Authorization", admin))
                 .andExpect(status().isNoContent());
         mockMvc.perform(get("/api/v1/productos/" + id)).andExpect(status().isNotFound());
+    }
+
+    // ---------------------------------------------------------------- errores de la API
+
+    @Test
+    @DisplayName("una ruta que no existe responde 404 con el formato de error de la API")
+    void rutaInexistente() throws Exception {
+        mockMvc.perform(get("/api/v1/no-existe").header("Authorization", "Bearer " + tokenAdmin()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.estado").value(404))
+                .andExpect(jsonPath("$.ruta").value("/api/v1/no-existe"));
+    }
+
+    @Test
+    @DisplayName("un metodo HTTP no soportado responde 405 e informa los metodos permitidos")
+    void metodoNoPermitido() throws Exception {
+        mockMvc.perform(put("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.estado").value(405))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                        .header().string("Allow", org.hamcrest.Matchers.containsString("POST")));
+    }
+
+    @Test
+    @DisplayName("un id que no es numero responde 400 y no 500")
+    void idNoNumerico() throws Exception {
+        mockMvc.perform(get("/api/v1/productos/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.estado").value(400));
     }
 
     /** Lee el stock actual de un producto desde la propia API. */
