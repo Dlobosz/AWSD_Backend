@@ -8,6 +8,6 @@ public class RecursoNoEncontradoException extends RuntimeException {
     }
 
     public static RecursoNoEncontradoException de(String recurso, Object id) {
-        return new RecursoNoEncontradoException("No se encontro " + recurso + " con identificador " + id + ".");
+        return new RecursoNoEncontradoException("No se encontró " + recurso + " con identificador " + id + ".");
     }
 }

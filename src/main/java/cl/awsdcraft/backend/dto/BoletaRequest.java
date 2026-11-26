@@ -24,15 +24,15 @@ public class BoletaRequest {
             message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.")
     private String correo;
 
-    @NotBlank(message = "Ingresa la direccion de entrega.")
-    @Size(max = 300, message = "La direccion no puede superar los 300 caracteres.")
+    @NotBlank(message = "Ingresa la dirección de entrega.")
+    @Size(max = 300, message = "La dirección no puede superar los 300 caracteres.")
     private String calle;
 
     @Size(max = 100, message = "El departamento no puede superar los 100 caracteres.")
     private String departamento;
 
-    @NotBlank(message = "Selecciona una region.")
-    @Size(max = 100, message = "La region no puede superar los 100 caracteres.")
+    @NotBlank(message = "Selecciona una región.")
+    @Size(max = 100, message = "La región no puede superar los 100 caracteres.")
     private String region;
 
     @NotBlank(message = "Selecciona una comuna.")
@@ -51,7 +51,7 @@ public class BoletaRequest {
             message = "Medio de pago no válido: usa credito, debito o rechazada.")
     private String metodoPago;
 
-    @NotEmpty(message = "El carrito esta vacio.")
+    @NotEmpty(message = "El carrito está vacío.")
     @Valid
     private List<ItemOrdenRequest> items;
 

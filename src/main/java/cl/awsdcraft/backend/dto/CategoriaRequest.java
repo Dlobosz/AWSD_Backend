@@ -7,15 +7,15 @@ import jakarta.validation.constraints.Size;
 /** Datos que se envian al crear o actualizar una categoria. */
 public class CategoriaRequest {
 
-    @NotBlank(message = "Ingresa el nombre de la categoria.")
+    @NotBlank(message = "Ingresa el nombre de la categoría.")
     @Size(max = 60, message = "El nombre no puede superar los 60 caracteres.")
     private String nombre;
 
-    @Pattern(regexp = "^[a-z0-9-]*$", message = "El slug solo admite minusculas, numeros y guiones.")
+    @Pattern(regexp = "^[a-z0-9-]*$", message = "El slug solo admite minúsculas, números y guiones.")
     @Size(max = 60, message = "El slug no puede superar los 60 caracteres.")
     private String slug;
 
-    @Size(max = 300, message = "La descripcion no puede superar los 300 caracteres.")
+    @Size(max = 300, message = "La descripción no puede superar los 300 caracteres.")
     private String descripcion;
 
     @Size(max = 120, message = "El nombre de la imagen no puede superar los 120 caracteres.")

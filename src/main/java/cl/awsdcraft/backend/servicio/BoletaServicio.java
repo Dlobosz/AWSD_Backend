@@ -167,7 +167,7 @@ public class BoletaServicio {
 
         if (boleta.getEstado() != EstadoBoleta.RECHAZADA && boleta.getEstado() != EstadoBoleta.ANULADA) {
             throw new ReglaNegocioException(
-                    "Solo se pueden eliminar boletas rechazadas o anuladas. Anulala primero.");
+                    "Solo se pueden eliminar boletas rechazadas o anuladas. Anúlala primero.");
         }
 
         boletaRepositorio.delete(boleta);

@@ -131,7 +131,20 @@ class ApiRestIntegracionTest {
                         .content("""
                                 {"correo": "diegolobos@gmail.com", "password": "equivocada"}
                                 """))
-                .andExpect(status().isUnauthorized());
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.mensaje").value("Correo o contraseña incorrectos."));
+    }
+
+    @Test
+    @DisplayName("un refresh token desconocido responde 401 con su propio mensaje")
+    void refreshInvalido() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"refreshToken": "no-existe"}
+                                """))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.mensaje").value("El refresh token no es válido."));
     }
 
     @Test

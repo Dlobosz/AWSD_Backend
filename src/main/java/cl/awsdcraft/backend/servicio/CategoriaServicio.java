@@ -42,7 +42,7 @@ public class CategoriaServicio {
     @Transactional(readOnly = true)
     public CategoriaDTO obtenerPorSlug(String slug) {
         Categoria categoria = categoriaRepositorio.findBySlug(slug)
-                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la categoria " + slug + "."));
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la categoría " + slug + "."));
         return CategoriaDTO.de(categoria, productoRepositorio.countByCategoriaId(categoria.getId()));
     }
 
@@ -50,7 +50,7 @@ public class CategoriaServicio {
         String slug = resolverSlug(peticion);
 
         if (categoriaRepositorio.existsBySlug(slug)) {
-            throw new ReglaNegocioException("Ya existe una categoria con el identificador " + slug + ".");
+            throw new ReglaNegocioException("Ya existe una categoría con el identificador " + slug + ".");
         }
 
         Categoria categoria = new Categoria(
@@ -64,7 +64,7 @@ public class CategoriaServicio {
         String slug = resolverSlug(peticion);
 
         if (categoriaRepositorio.existsBySlugAndIdNot(slug, id)) {
-            throw new ReglaNegocioException("Ya existe otra categoria con el identificador " + slug + ".");
+            throw new ReglaNegocioException("Ya existe otra categoría con el identificador " + slug + ".");
         }
 
         categoria.setNombre(peticion.getNombre().trim());
@@ -81,7 +81,7 @@ public class CategoriaServicio {
 
         if (productoRepositorio.existsByCategoriaId(id)) {
             throw new ReglaNegocioException(
-                    "No se puede eliminar la categoria " + categoria.getNombre()
+                    "No se puede eliminar la categoría " + categoria.getNombre()
                             + " porque tiene productos asociados.");
         }
 
@@ -91,7 +91,7 @@ public class CategoriaServicio {
     @Transactional(readOnly = true)
     public Categoria buscar(Long id) {
         return categoriaRepositorio.findById(id)
-                .orElseThrow(() -> RecursoNoEncontradoException.de("la categoria", id));
+                .orElseThrow(() -> RecursoNoEncontradoException.de("la categoría", id));
     }
 
     /** Si no viene slug, se genera a partir del nombre: "Keycaps Premium" -> "keycaps-premium". */

@@ -67,7 +67,7 @@ public class ProductoServicio {
         String codigo = peticion.getCodigo().trim().toUpperCase();
 
         if (productoRepositorio.existsByCodigo(codigo)) {
-            throw new ReglaNegocioException("Ya existe un producto con el codigo " + codigo + ".");
+            throw new ReglaNegocioException("Ya existe un producto con el código " + codigo + ".");
         }
 
         Producto producto = new Producto();
@@ -82,7 +82,7 @@ public class ProductoServicio {
         String codigo = peticion.getCodigo().trim().toUpperCase();
 
         if (productoRepositorio.existsByCodigoAndIdNot(codigo, id)) {
-            throw new ReglaNegocioException("Ya existe otro producto con el codigo " + codigo + ".");
+            throw new ReglaNegocioException("Ya existe otro producto con el código " + codigo + ".");
         }
 
         producto.setCodigo(codigo);

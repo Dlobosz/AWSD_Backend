@@ -114,11 +114,11 @@ public class SeguridadConfig {
                 .exceptionHandling(errores -> errores
                         .authenticationEntryPoint((peticion, respuesta, ex) ->
                                 escribirError(respuesta, HttpStatus.UNAUTHORIZED, "No autenticado",
-                                        "Debes iniciar sesion para acceder a este recurso.",
+                                        "Debes iniciar sesión para acceder a este recurso.",
                                         peticion.getRequestURI()))
                         .accessDeniedHandler((peticion, respuesta, ex) ->
                                 escribirError(respuesta, HttpStatus.FORBIDDEN, "Acceso denegado",
-                                        "No tienes permisos para realizar esta accion.",
+                                        "No tienes permisos para realizar esta acción.",
                                         peticion.getRequestURI())))
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .addFilterBefore(jwtFiltro, UsernamePasswordAuthenticationFilter.class);

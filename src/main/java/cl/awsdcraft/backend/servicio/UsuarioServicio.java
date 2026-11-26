@@ -137,7 +137,7 @@ public class UsuarioServicio {
         Usuario usuario = buscar(id);
 
         if (usuario.getRol() == Rol.ADMIN && esElUnicoAdmin(usuario)) {
-            throw new ReglaNegocioException("No se puede eliminar al unico administrador del sistema.");
+            throw new ReglaNegocioException("No se puede eliminar al único administrador del sistema.");
         }
         if (!boletaRepositorio.findByUsuarioIdOrderByFechaDesc(id).isEmpty()) {
             throw new ReglaNegocioException(
@@ -177,13 +177,13 @@ public class UsuarioServicio {
 
     private void validarRun(String run) {
         if (!ValidadorRun.esValido(run)) {
-            throw new ReglaNegocioException("El RUN ingresado no es valido (digito verificador incorrecto).");
+            throw new ReglaNegocioException("El RUN ingresado no es válido (dígito verificador incorrecto).");
         }
     }
 
     private void validarPasswordObligatoria(String password) {
         if (password == null || password.isBlank()) {
-            throw new ReglaNegocioException("La contrasena es obligatoria al crear un usuario.");
+            throw new ReglaNegocioException("La contraseña es obligatoria al crear un usuario.");
         }
     }
 }

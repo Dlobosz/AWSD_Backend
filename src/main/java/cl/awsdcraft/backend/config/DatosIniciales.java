@@ -94,7 +94,7 @@ public class DatosIniciales {
         repositorio.save(new Categoria("Accesorios", "accesorios",
                 "Cables, reposamuñecas y herramientas.", "cable-usb-celeste.png"));
 
-        log.info("Datos iniciales: se crearon 5 categorias.");
+        log.info("Datos iniciales: se crearon 5 categorías.");
     }
 
     private void crearProductos(CategoriaRepositorio categoriaRepositorio, ProductoRepositorio productoRepositorio) {

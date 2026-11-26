@@ -58,7 +58,7 @@ public class AutenticacionServicio {
                     new UsernamePasswordAuthenticationToken(correo, peticion.getPassword()));
         } catch (AuthenticationException ex) {
             // Mismo mensaje para correo inexistente y contrasena incorrecta: no se revela cual fallo.
-            throw new BadCredentialsException("Correo o contrasena incorrectos.");
+            throw new BadCredentialsException("Correo o contraseña incorrectos.");
         }
 
         return emitirTokens(usuarioServicio.buscarPorCorreo(correo));
@@ -72,11 +72,11 @@ public class AutenticacionServicio {
     /** Entrega un nuevo access token a partir de un refresh token vigente. */
     public AuthResponse refrescar(String refreshToken) {
         RefreshToken guardado = refreshTokenRepositorio.findByToken(refreshToken)
-                .orElseThrow(() -> new BadCredentialsException("El refresh token no es valido."));
+                .orElseThrow(() -> new BadCredentialsException("El refresh token no es válido."));
 
         if (!guardado.estaVigente()) {
             refreshTokenRepositorio.delete(guardado);
-            throw new BadCredentialsException("La sesion expiro, vuelve a iniciar sesion.");
+            throw new BadCredentialsException("La sesión expiró, vuelve a iniciar sesión.");
         }
 
         // Rotacion: el refresh token usado se descarta y se entrega uno nuevo.

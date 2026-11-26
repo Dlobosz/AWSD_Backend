@@ -12,7 +12,7 @@ import java.time.LocalDate;
 public class RegistroRequest {
 
     @NotBlank(message = "Ingresa el RUN.")
-    @Pattern(regexp = "^[0-9]{6,8}[0-9kK]$", message = "RUN invalido, sin puntos ni guion.")
+    @Pattern(regexp = "^[0-9]{6,8}[0-9kK]$", message = "RUN inválido, sin puntos ni guion.")
     private String run;
 
     @NotBlank(message = "Ingresa tu nombre.")
@@ -29,19 +29,19 @@ public class RegistroRequest {
             message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.")
     private String correo;
 
-    @NotBlank(message = "Ingresa una contrasena.")
-    @Size(min = 4, max = 10, message = "La contrasena debe tener entre 4 y 10 caracteres.")
+    @NotBlank(message = "Ingresa una contraseña.")
+    @Size(min = 4, max = 10, message = "La contraseña debe tener entre 4 y 10 caracteres.")
     private String password;
 
     private LocalDate fechaNacimiento;
 
-    @Size(max = 100, message = "La region no puede superar los 100 caracteres.")
+    @Size(max = 100, message = "La región no puede superar los 100 caracteres.")
     private String region;
 
     @Size(max = 100, message = "La comuna no puede superar los 100 caracteres.")
     private String comuna;
 
-    @Size(max = 300, message = "La direccion no puede superar los 300 caracteres.")
+    @Size(max = 300, message = "La dirección no puede superar los 300 caracteres.")
     private String direccion;
 
     public String getRun() {

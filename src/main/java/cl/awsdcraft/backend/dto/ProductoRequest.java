@@ -9,15 +9,15 @@ import jakarta.validation.constraints.Size;
 /** Datos que se envian al crear o actualizar un producto. */
 public class ProductoRequest {
 
-    @NotBlank(message = "Ingresa el codigo del producto.")
-    @Size(max = 20, message = "El codigo no puede superar los 20 caracteres.")
+    @NotBlank(message = "Ingresa el código del producto.")
+    @Size(max = 20, message = "El código no puede superar los 20 caracteres.")
     private String codigo;
 
     @NotBlank(message = "Ingresa el nombre.")
     @Size(max = 100, message = "El nombre no puede superar los 100 caracteres.")
     private String nombre;
 
-    @NotNull(message = "Selecciona una categoria.")
+    @NotNull(message = "Selecciona una categoría.")
     private Long categoriaId;
 
     @NotNull(message = "Ingresa el precio.")
@@ -28,8 +28,8 @@ public class ProductoRequest {
     @Min(value = 0, message = "El stock no puede ser negativo.")
     private Integer stock;
 
-    @NotNull(message = "Ingresa el stock critico.")
-    @Min(value = 0, message = "El stock critico no puede ser negativo.")
+    @NotNull(message = "Ingresa el stock crítico.")
+    @Min(value = 0, message = "El stock crítico no puede ser negativo.")
     private Integer stockCritico;
 
     @Min(value = 0, message = "El descuento no puede ser negativo.")
@@ -39,8 +39,8 @@ public class ProductoRequest {
     @Size(max = 60, message = "El tipo de switch no puede superar los 60 caracteres.")
     private String tipoSwitch;
 
-    @NotBlank(message = "Ingresa una descripcion.")
-    @Size(max = 500, message = "La descripcion no puede superar los 500 caracteres.")
+    @NotBlank(message = "Ingresa una descripción.")
+    @Size(max = 500, message = "La descripción no puede superar los 500 caracteres.")
     private String descripcion;
 
     @Size(max = 120, message = "El nombre de la imagen no puede superar los 120 caracteres.")

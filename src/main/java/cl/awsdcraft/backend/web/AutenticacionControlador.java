@@ -54,7 +54,7 @@ public class AutenticacionControlador {
             security = {})
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Cuenta creada"),
-            @ApiResponse(responseCode = "400", description = "Datos invalidos"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "409", description = "El RUN o el correo ya estan registrados")
     })
     public ResponseEntity<AuthResponse> registrar(@Valid @RequestBody RegistroRequest peticion) {
@@ -67,7 +67,7 @@ public class AutenticacionControlador {
             security = {})
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Tokens renovados"),
-            @ApiResponse(responseCode = "401", description = "Refresh token invalido o expirado")
+            @ApiResponse(responseCode = "401", description = "Refresh token inválido o expirado")
     })
     public AuthResponse refrescar(@Valid @RequestBody TokenRequest peticion) {
         return autenticacionServicio.refrescar(peticion.getRefreshToken());
@@ -90,7 +90,7 @@ public class AutenticacionControlador {
             security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Datos del usuario"),
-            @ApiResponse(responseCode = "401", description = "Token ausente, invalido o expirado")
+            @ApiResponse(responseCode = "401", description = "Token ausente, inválido o expirado")
     })
     public UsuarioDTO perfil(@AuthenticationPrincipal UsuarioDetalles autenticado) {
         return autenticacionServicio.perfil(autenticado.getUsuario());

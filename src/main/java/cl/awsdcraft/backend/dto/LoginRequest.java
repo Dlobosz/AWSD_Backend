@@ -8,7 +8,7 @@ public class LoginRequest {
     @NotBlank(message = "Ingresa tu correo.")
     private String correo;
 
-    @NotBlank(message = "Ingresa tu contrasena.")
+    @NotBlank(message = "Ingresa tu contraseña.")
     private String password;
 
     public String getCorreo() {
