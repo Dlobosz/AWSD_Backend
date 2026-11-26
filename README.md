@@ -81,7 +81,7 @@ La base se crea al arrancar y se borra al detener la aplicación. Consola web: <
 .\mvnw.cmd test
 ```
 
-31 pruebas: reglas del dominio (precios, stock, estados, validación de RUN) y pruebas de integración de toda la API sobre H2.
+38 pruebas: reglas del dominio (precios, stock, estados, validación de RUN) y pruebas de integración de toda la API sobre H2 (autenticación, roles, compra, reglas de borrado y códigos de error).
 
 ---
 
@@ -141,7 +141,7 @@ Todas las rutas van bajo el prefijo de versión **`/api/v1`**.
 | GET | `/productos/criticos` | Productos con stock bajo el mínimo. | ADMIN |
 | POST | `/productos` | Crea un producto. | ADMIN |
 | PUT | `/productos/{id}` | Actualiza un producto. | ADMIN |
-| DELETE | `/productos/{id}` | Elimina un producto. | ADMIN |
+| DELETE | `/productos/{id}` | Elimina un producto que nunca se ha vendido (si aparece en una boleta responde 409; para retirarlo de la venta se deja su stock en 0). | ADMIN |
 
 ### Categorías — `/api/v1/categorias`
 
@@ -156,7 +156,7 @@ Todas las rutas van bajo el prefijo de versión **`/api/v1`**.
 
 | Método | Ruta | Descripción | Acceso |
 | --- | --- | --- | --- |
-| POST | `/boletas` | Registra una compra. Recibe solo `productoId` y `cantidad`. | Público (también invitados) |
+| POST | `/boletas` | Registra una compra. Recibe solo `productoId` y `cantidad`, y `metodoPago` = `credito`, `debito` o `rechazada` (tarjeta de prueba que deja la boleta RECHAZADA). | Público (también invitados) |
 | GET | `/boletas` | Todas las órdenes. Filtro `?estado=`. | ADMIN, VENDEDOR |
 | GET | `/boletas/mis-boletas` | Compras del usuario autenticado. | Autenticado |
 | GET | `/boletas/{id}` | Detalle. Un cliente solo ve las suyas. | Autenticado |
@@ -175,12 +175,14 @@ Todas las rutas van bajo el prefijo de versión **`/api/v1`**.
 | Código | Cuándo |
 | --- | --- |
 | 200 / 201 / 204 | Operación correcta (consulta / creación / eliminación) |
-| 400 | Validación fallida. El cuerpo trae `errores` con el detalle campo por campo |
-| 401 | Falta el token, es inválido o expiró |
+| 400 | Validación fallida (el cuerpo trae `errores` con el detalle campo por campo), JSON mal formado o id que no es número |
+| 401 | Falta el token, es inválido o expiró; credenciales o refresh token incorrectos |
 | 403 | El rol del usuario no tiene permiso |
-| 404 | El recurso no existe |
-| 409 | Regla de negocio: stock insuficiente, dato duplicado, transición de estado no permitida |
-| 500 | Error inesperado del servidor |
+| 404 | El recurso no existe o la ruta no es parte de la API |
+| 405 | La ruta existe, pero no acepta ese método HTTP (la cabecera `Allow` indica los permitidos) |
+| 409 | Regla de negocio: stock insuficiente, dato duplicado, transición de estado no permitida, borrar un producto con ventas o una categoría con productos |
+| 415 | El cuerpo no se envió como JSON |
+| 500 | Error inesperado del servidor (queda registrado en el log) |
 
 Todos los errores comparten el mismo formato:
 
@@ -246,7 +248,7 @@ src/main/resources/
 ├── application-mysql.properties        # Perfil MySQL (por defecto)
 └── application-dev.properties          # Perfil H2 en memoria
 
-src/test/java/                          # 31 pruebas (dominio + integración de la API)
+src/test/java/                          # 38 pruebas (dominio + integración de la API)
 ```
 
 ---
