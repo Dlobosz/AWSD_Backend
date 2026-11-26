@@ -42,8 +42,13 @@ public class BoletaRequest {
     @Size(max = 300, message = "Las indicaciones no pueden superar los 300 caracteres.")
     private String indicaciones;
 
+    /**
+     * Medio de pago simulado: los mismos valores del selector del checkout.
+     * "rechazada" es la tarjeta de prueba que deja la boleta RECHAZADA.
+     */
     @NotBlank(message = "Selecciona un medio de pago.")
-    @Size(max = 40, message = "El medio de pago no puede superar los 40 caracteres.")
+    @Pattern(regexp = "credito|debito|rechazada",
+            message = "Medio de pago no válido: usa credito, debito o rechazada.")
     private String metodoPago;
 
     @NotEmpty(message = "El carrito esta vacio.")

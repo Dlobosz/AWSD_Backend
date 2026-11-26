@@ -189,7 +189,7 @@ public class BoletaServicio {
     }
 
     private boolean pagoRechazado(String metodoPago) {
-        return metodoPago != null && metodoPago.toLowerCase().contains(PAGO_RECHAZADO);
+        return PAGO_RECHAZADO.equals(metodoPago);
     }
 
     private String generarCodigo(Long id) {

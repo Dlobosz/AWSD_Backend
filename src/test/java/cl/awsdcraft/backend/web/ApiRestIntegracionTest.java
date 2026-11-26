@@ -241,7 +241,7 @@ class ApiRestIntegracionTest {
                                 {"nombre": "Javier", "apellidos": "Munoz",
                                  "correo": "javier.munoz@gmail.com", "calle": "Calle 1",
                                  "region": "Region del Biobio", "comuna": "Concepcion",
-                                 "metodoPago": "tarjeta-rechazada",
+                                 "metodoPago": "rechazada",
                                  "items": [{"productoId": 8, "cantidad": 1}]}
                                 """))
                 .andExpect(status().isCreated())
@@ -280,6 +280,25 @@ class ApiRestIntegracionTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errores.nombre").exists())
                 .andExpect(jsonPath("$.errores.correo").exists());
+    }
+
+    @Test
+    @DisplayName("un medio de pago desconocido se rechaza con 400 y no se registra la compra")
+    void medioDePagoInvalido() throws Exception {
+        int stockInicial = stockDe(10);
+
+        mockMvc.perform(post("/api/v1/boletas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre": "Javier", "apellidos": "Munoz", "correo": "javier.munoz@gmail.com",
+                                 "calle": "Calle 1", "region": "Region", "comuna": "Comuna",
+                                 "metodoPago": "bitcoin",
+                                 "items": [{"productoId": 10, "cantidad": 1}]}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errores.metodoPago").exists());
+
+        assertThat(stockDe(10)).isEqualTo(stockInicial);
     }
 
     @Test
