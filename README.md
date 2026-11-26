@@ -81,7 +81,23 @@ La base se crea al arrancar y se borra al detener la aplicación. Consola web: <
 .\mvnw.cmd test
 ```
 
-38 pruebas: reglas del dominio (precios, stock, estados, validación de RUN) y pruebas de integración de toda la API sobre H2 (autenticación, roles, compra, reglas de borrado y códigos de error).
+39 pruebas: reglas del dominio (precios, stock, estados, validación de RUN) y pruebas de integración de toda la API sobre H2 (autenticación, roles, compra, reglas de borrado y códigos de error).
+
+### Colección de Postman
+
+La carpeta [`postman/`](postman) trae la colección **AWSDCraft API REST v1** con 62 peticiones que recorren los 29 endpoints, cada una con sus pruebas automáticas (87 en total): login de los tres roles, renovación y revocación del token, CRUD de productos, categorías y usuarios, compra, pago rechazado, cambios de estado, permisos por rol (401 / 403) y errores de la API.
+
+1. En Postman: **Import** → `postman/AWSDCraft-API.postman_collection.json`.
+2. Con el backend corriendo, abrir la colección y presionar **Run** (Collection Runner). Las peticiones van en orden: los tokens se guardan solos en variables de la colección después de cada login.
+3. La colección crea y elimina sus propios datos de prueba, así que se puede ejecutar varias veces seguidas.
+
+También se puede ejecutar desde la terminal con [Newman](https://www.npmjs.com/package/newman):
+
+```powershell
+npx newman run postman/AWSDCraft-API.postman_collection.json
+```
+
+La variable `baseUrl` (por defecto `http://localhost:8090/api/v1`) permite apuntar la colección a otro servidor.
 
 ---
 
@@ -248,7 +264,9 @@ src/main/resources/
 ├── application-mysql.properties        # Perfil MySQL (por defecto)
 └── application-dev.properties          # Perfil H2 en memoria
 
-src/test/java/                          # 38 pruebas (dominio + integración de la API)
+src/test/java/                          # 39 pruebas (dominio + integración de la API)
+
+postman/                                # Colección de Postman con pruebas de los 29 endpoints
 ```
 
 ---
