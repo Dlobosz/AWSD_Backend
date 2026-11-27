@@ -1,6 +1,6 @@
 package cl.awsdcraft.backend.dto;
 
-import cl.awsdcraft.backend.dominio.Boleta;
+import cl.awsdcraft.backend.model.Boleta;
 import java.time.LocalDateTime;
 import java.util.List;
 

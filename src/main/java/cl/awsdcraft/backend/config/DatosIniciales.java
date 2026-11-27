@@ -1,12 +1,12 @@
 package cl.awsdcraft.backend.config;
 
-import cl.awsdcraft.backend.dominio.Categoria;
-import cl.awsdcraft.backend.dominio.Producto;
-import cl.awsdcraft.backend.dominio.Rol;
-import cl.awsdcraft.backend.dominio.Usuario;
-import cl.awsdcraft.backend.repositorio.CategoriaRepositorio;
-import cl.awsdcraft.backend.repositorio.ProductoRepositorio;
-import cl.awsdcraft.backend.repositorio.UsuarioRepositorio;
+import cl.awsdcraft.backend.model.Categoria;
+import cl.awsdcraft.backend.model.Producto;
+import cl.awsdcraft.backend.model.Rol;
+import cl.awsdcraft.backend.model.Usuario;
+import cl.awsdcraft.backend.repository.CategoriaRepository;
+import cl.awsdcraft.backend.repository.ProductoRepository;
+import cl.awsdcraft.backend.repository.UsuarioRepository;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -33,24 +33,24 @@ public class DatosIniciales {
 
     @Bean
     @Transactional
-    public ApplicationRunner cargarDatos(UsuarioRepositorio usuarioRepositorio,
-                                         CategoriaRepositorio categoriaRepositorio,
-                                         ProductoRepositorio productoRepositorio,
+    public ApplicationRunner cargarDatos(UsuarioRepository usuarioRepository,
+                                         CategoriaRepository categoriaRepository,
+                                         ProductoRepository productoRepository,
                                          PasswordEncoder passwordEncoder) {
         return argumentos -> {
-            if (usuarioRepositorio.count() == 0) {
-                crearUsuarios(usuarioRepositorio, passwordEncoder);
+            if (usuarioRepository.count() == 0) {
+                crearUsuarios(usuarioRepository, passwordEncoder);
             }
-            if (categoriaRepositorio.count() == 0) {
-                crearCategorias(categoriaRepositorio);
+            if (categoriaRepository.count() == 0) {
+                crearCategorias(categoriaRepository);
             }
-            if (productoRepositorio.count() == 0) {
-                crearProductos(categoriaRepositorio, productoRepositorio);
+            if (productoRepository.count() == 0) {
+                crearProductos(categoriaRepository, productoRepository);
             }
         };
     }
 
-    private void crearUsuarios(UsuarioRepositorio repositorio, PasswordEncoder passwordEncoder) {
+    private void crearUsuarios(UsuarioRepository repositorio, PasswordEncoder passwordEncoder) {
         repositorio.save(usuario("190110222", "Diego", "Lobos Ortiz", "diegolobos@gmail.com",
                 "Admin123", Rol.ADMIN, "Región Metropolitana de Santiago", "Santiago",
                 "Av. Principal 123", passwordEncoder));
@@ -82,7 +82,7 @@ public class DatosIniciales {
         return usuario;
     }
 
-    private void crearCategorias(CategoriaRepositorio repositorio) {
+    private void crearCategorias(CategoriaRepository repositorio) {
         repositorio.save(new Categoria("Teclados", "teclados",
                 "Teclados mecánicos armados y listos para usar.", "teclado-87.webp"));
         repositorio.save(new Categoria("Kits", "kits",
@@ -97,66 +97,66 @@ public class DatosIniciales {
         log.info("Datos iniciales: se crearon 5 categorías.");
     }
 
-    private void crearProductos(CategoriaRepositorio categoriaRepositorio, ProductoRepositorio productoRepositorio) {
+    private void crearProductos(CategoriaRepository categoriaRepository, ProductoRepository productoRepository) {
         Map<String, Categoria> categorias = new LinkedHashMap<>();
-        categoriaRepositorio.findAll().forEach(categoria -> categorias.put(categoria.getSlug(), categoria));
+        categoriaRepository.findAll().forEach(categoria -> categorias.put(categoria.getSlug(), categoria));
 
-        productoRepositorio.save(producto("TCL-001", "Teclado TKL 87 teclas", categorias.get("teclados"),
+        productoRepository.save(producto("TCL-001", "Teclado TKL 87 teclas", categorias.get("teclados"),
                 49990, 14, 3, 0, "Red (lineal)",
                 "Teclado mecánico TenKeyLess de 87 teclas, PCB hot-swap, cable USB-C desmontable.",
                 "teclado-87.webp", true));
 
-        productoRepositorio.save(producto("TCL-002", "Teclado Full Size 108 teclas", categorias.get("teclados"),
+        productoRepository.save(producto("TCL-002", "Teclado Full Size 108 teclas", categorias.get("teclados"),
                 54990, 9, 3, 10, "Brown (táctil)",
                 "Layout completo con teclado numérico, retroiluminación RGB por tecla.",
                 "teclado-fullsize.jpg", false));
 
-        productoRepositorio.save(producto("TCL-003", "Teclado 60% Compacto", categorias.get("teclados"),
+        productoRepository.save(producto("TCL-003", "Teclado 60% Compacto", categorias.get("teclados"),
                 42990, 20, 5, 0, "Blue (clicky)",
                 "El favorito para setups minimalistas: sin numpad, sin fila de función.",
                 "teclado-60.jpg", false));
 
-        productoRepositorio.save(producto("TCL-004", "Kit teclado 65% (case + PCB + plate)", categorias.get("kits"),
+        productoRepository.save(producto("TCL-004", "Kit teclado 65% (case + PCB + plate)", categorias.get("kits"),
                 65000, 11, 3, 0, "No incluye switches",
                 "Case de aluminio, PCB hot-swap y plate de policarbonato. Compatible 3 y 5 pines.",
                 "kit-65-montaje.jpg", true));
 
-        productoRepositorio.save(producto("TCL-005", "Kit teclado 75% Gasket Mount", categorias.get("kits"),
+        productoRepository.save(producto("TCL-005", "Kit teclado 75% Gasket Mount", categorias.get("kits"),
                 78000, 6, 2, 15, "No incluye switches",
                 "Montaje gasket para un typing feel suave. Foam interno y estabilizadores lubricados.",
                 "teclado-75-gasket.jpg", false));
 
-        productoRepositorio.save(producto("TCL-006", "Set Keycaps PBT Cherry Profile", categorias.get("keycaps"),
+        productoRepository.save(producto("TCL-006", "Set Keycaps PBT Cherry Profile", categorias.get("keycaps"),
                 24990, 30, 8, 0, "N/A",
                 "108 teclas en perfil Cherry, doble disparo (dye-sub), compatibles con ANSI 60% a Full Size.",
                 "keycaps-cherry.jpg", true));
 
-        productoRepositorio.save(producto("TCL-007", "Set Keycaps Primavera Pastel", categorias.get("keycaps"),
+        productoRepository.save(producto("TCL-007", "Set Keycaps Primavera Pastel", categorias.get("keycaps"),
                 27990, 18, 5, 20, "N/A",
                 "Edición temática en tonos celestes, verdes y crema.",
                 "keycaps-primavera.webp", true));
 
-        productoRepositorio.save(producto("TCL-008", "Pack 90 Switches Lineales", categorias.get("switches"),
+        productoRepository.save(producto("TCL-008", "Pack 90 Switches Lineales", categorias.get("switches"),
                 18500, 40, 10, 0, "Lineal, 45g",
                 "Switches pre-lubricados, ideales para escritura silenciosa y gaming rápido.",
                 "switch-lineal.webp", false));
 
-        productoRepositorio.save(producto("TCL-009", "Pack 90 Switches Táctiles", categorias.get("switches"),
+        productoRepository.save(producto("TCL-009", "Pack 90 Switches Táctiles", categorias.get("switches"),
                 19500, 25, 8, 0, "Táctil, 55g",
                 "El punto medio entre lineal y clicky: sientes el punto de actuación sin ruido.",
                 "switch-tactil.png", false));
 
-        productoRepositorio.save(producto("TCL-010", "Reposamuñecas Ergonómico", categorias.get("accesorios"),
+        productoRepository.save(producto("TCL-010", "Reposamuñecas Ergonómico", categorias.get("accesorios"),
                 12990, 22, 6, 0, "N/A",
                 "Espuma viscoelástica forrada en cuero vegano, reduce tensión de muñeca.",
                 "reposamunecas.avif", false));
 
-        productoRepositorio.save(producto("TCL-011", "Cable USB-C Coiled Celeste", categorias.get("accesorios"),
+        productoRepository.save(producto("TCL-011", "Cable USB-C Coiled Celeste", categorias.get("accesorios"),
                 9990, 2, 3, 0, "N/A",
                 "Cable en espiral de 1.8m, conector aviador desmontable, en celeste de marca.",
                 "cable-usb-celeste.png", false));
 
-        productoRepositorio.save(producto("TCL-012", "Herramienta Extractora de Keycaps", categorias.get("accesorios"),
+        productoRepository.save(producto("TCL-012", "Herramienta Extractora de Keycaps", categorias.get("accesorios"),
                 4990, 50, 10, 0, "N/A",
                 "Extractor de alambre que no raya tus keycaps. Incluye extractor de switches.",
                 "extractor-keycap.jpg", false));

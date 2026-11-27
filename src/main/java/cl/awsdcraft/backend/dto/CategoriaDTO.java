@@ -1,6 +1,6 @@
 package cl.awsdcraft.backend.dto;
 
-import cl.awsdcraft.backend.dominio.Categoria;
+import cl.awsdcraft.backend.model.Categoria;
 
 /** Categoria tal como la recibe el frontend. */
 public record CategoriaDTO(

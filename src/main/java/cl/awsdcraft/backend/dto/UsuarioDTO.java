@@ -1,6 +1,6 @@
 package cl.awsdcraft.backend.dto;
 
-import cl.awsdcraft.backend.dominio.Usuario;
+import cl.awsdcraft.backend.model.Usuario;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 

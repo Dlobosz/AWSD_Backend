@@ -1,6 +1,6 @@
 package cl.awsdcraft.backend.dto;
 
-import cl.awsdcraft.backend.dominio.DetalleBoleta;
+import cl.awsdcraft.backend.model.DetalleBoleta;
 
 /**
  * Linea de la boleta. Usa los mismos nombres de campo que el carrito del frontend

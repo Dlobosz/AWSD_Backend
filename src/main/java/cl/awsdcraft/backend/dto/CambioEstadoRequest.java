@@ -1,6 +1,6 @@
 package cl.awsdcraft.backend.dto;
 
-import cl.awsdcraft.backend.dominio.EstadoBoleta;
+import cl.awsdcraft.backend.model.EstadoBoleta;
 import jakarta.validation.constraints.NotNull;
 
 /** Cuerpo de PATCH /boletas/{id}/estado. */

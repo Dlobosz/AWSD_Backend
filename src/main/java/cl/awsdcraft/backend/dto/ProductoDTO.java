@@ -1,6 +1,6 @@
 package cl.awsdcraft.backend.dto;
 
-import cl.awsdcraft.backend.dominio.Producto;
+import cl.awsdcraft.backend.model.Producto;
 
 /**
  * Producto tal como lo consume el frontend. Incluye dos valores calculados por el backend:
