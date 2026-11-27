@@ -104,6 +104,14 @@ public class SecurityConfig {
                         // calza con el patron /productos/* y gana la primera regla que coincide.
                         .requestMatchers("/api/v1/productos/criticos", "/api/v1/reportes/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
+                        // Crear, editar y eliminar productos y categorias, y cambiar o borrar
+                        // boletas: solo el administrador. Se revisa aqui, antes de llegar al
+                        // controlador, para que otro rol reciba 403 sin que se validen sus datos.
+                        .requestMatchers(HttpMethod.POST, "/api/v1/productos", "/api/v1/categorias").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/productos/**", "/api/v1/categorias/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**", "/api/v1/categorias/**",
+                                "/api/v1/boletas/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/boletas/**").hasRole("ADMIN")
                         // Catalogo publico: cualquiera puede mirar la tienda.
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/*",
                                 "/api/v1/categorias", "/api/v1/categorias/**").permitAll()

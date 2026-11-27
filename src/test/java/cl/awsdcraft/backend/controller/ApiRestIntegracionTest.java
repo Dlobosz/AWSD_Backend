@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 /**
  * Pruebas de integracion de la API: levantan la aplicacion completa sobre la base H2
- * del perfil dev y recorren los mismos caminos que usa el frontend.
+ * en memoria (perfil test) y recorren los mismos caminos que usa el frontend.
  *
  * Verifican la integracion REST de punta a punta: autenticacion con JWT, restricciones
  * por rol, el flujo de compra y las validaciones de negocio.
@@ -197,6 +197,16 @@ class ApiRestIntegracionTest {
                                 """))
                 .andExpect(status().isForbidden());
 
+        // Sin permiso recibe 403 de inmediato, aunque los datos vengan incompletos.
+        mockMvc.perform(post("/api/v1/productos")
+                        .header("Authorization", vendedor)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/api/v1/categorias/1").header("Authorization", vendedor))
+                .andExpect(status().isForbidden());
+
         mockMvc.perform(get("/api/v1/reportes/resumen").header("Authorization", vendedor))
                 .andExpect(status().isForbidden());
 
@@ -212,6 +222,12 @@ class ApiRestIntegracionTest {
 
         mockMvc.perform(get("/api/v1/boletas/mis-boletas").header("Authorization", "Bearer " + tokenCliente()))
                 .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/v1/productos")
+                        .header("Authorization", "Bearer " + tokenCliente())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isForbidden());
     }
 
     // ---------------------------------------------------------------- flujo de compra
