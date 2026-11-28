@@ -193,7 +193,7 @@ class ApiRestIntegracionTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"codigo": "X-99", "nombre": "No permitido", "categoriaId": 1,
-                                 "precio": 1000, "stock": 1, "stockCritico": 1, "descripcion": "x"}
+                                 "precio": 1000, "stock": 1, "stockCritico": 1, "descripcion": "Descripción de prueba suficientemente larga"}
                                 """))
                 .andExpect(status().isForbidden());
 
@@ -309,6 +309,22 @@ class ApiRestIntegracionTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errores.nombre").exists())
                 .andExpect(jsonPath("$.errores.correo").exists());
+
+        // Largos mínimos: nombre de 1 letra, correo corto, calle sin número y depto sin número.
+        mockMvc.perform(post("/api/v1/boletas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre": "A", "apellidos": "B", "correo": "ab@gmail.com",
+                                 "calle": "Calle sin numero", "departamento": "a",
+                                 "region": "Region", "comuna": "Comuna", "metodoPago": "credito",
+                                 "items": [{"productoId": 1, "cantidad": 1}]}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errores.nombre").exists())
+                .andExpect(jsonPath("$.errores.apellidos").exists())
+                .andExpect(jsonPath("$.errores.correo").exists())
+                .andExpect(jsonPath("$.errores.calle").exists())
+                .andExpect(jsonPath("$.errores.departamento").exists());
     }
 
     @Test
@@ -428,7 +444,7 @@ class ApiRestIntegracionTest {
                         .content("""
                                 {"codigo": "TCL-901", "nombre": "Descuento invalido", "categoriaId": 1,
                                  "precio": 1000, "stock": 1, "stockCritico": 1, "descuento": 95,
-                                 "descripcion": "x"}
+                                 "descripcion": "Descripción de prueba suficientemente larga"}
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errores.descuento").exists());
@@ -555,7 +571,7 @@ class ApiRestIntegracionTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"codigo": "TCL-902", "nombre": "Producto para borrar", "categoriaId": 1,
-                                 "precio": 1000, "stock": 1, "stockCritico": 0, "descripcion": "x"}
+                                 "precio": 1000, "stock": 1, "stockCritico": 0, "descripcion": "Producto creado solo para probar el borrado"}
                                 """))
                 .andExpect(status().isCreated())
                 .andReturn();

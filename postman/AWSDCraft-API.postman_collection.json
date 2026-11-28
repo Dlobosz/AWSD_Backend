@@ -936,7 +936,7 @@
             "url": "{{baseUrl}}/categorias/{{categoriaId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Postman editada {{sufijo}}\",\n  \"slug\": \"postman-editada-{{sufijo}}\",\n  \"descripcion\": \"Editada\"\n}",
+              "raw": "{\n  \"nombre\": \"Postman editada {{sufijo}}\",\n  \"slug\": \"postman-editada-{{sufijo}}\",\n  \"descripcion\": \"Categoría editada desde Postman\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

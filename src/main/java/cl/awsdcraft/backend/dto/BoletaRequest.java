@@ -12,23 +12,30 @@ public class BoletaRequest {
 
     @NotBlank(message = "Ingresa tu nombre.")
     @Size(max = 50, message = "El nombre no puede superar los 50 caracteres.")
+    @Pattern(regexp = "^\\s*\\p{L}[\\p{L}' -]*\\p{L}\\s*$",
+            message = "El nombre debe tener al menos 2 letras y no puede incluir números.")
     private String nombre;
 
     @NotBlank(message = "Ingresa tus apellidos.")
     @Size(max = 100, message = "Los apellidos no pueden superar los 100 caracteres.")
+    @Pattern(regexp = "^\\s*\\p{L}[\\p{L}' -]*\\p{L}\\s*$",
+            message = "Los apellidos deben tener al menos 2 letras y no pueden incluir números.")
     private String apellidos;
 
     @NotBlank(message = "Ingresa tu correo.")
-    @Pattern(regexp = "^[A-Za-z0-9._%+-]+@(duoc[.]cl|profesor[.]duoc[.]cl|gmail[.]com)$",
+    @Pattern(regexp = "^[A-Za-z0-9._%+-]{3,}@(duoc[.]cl|profesor[.]duoc[.]cl|gmail[.]com)$",
             flags = Pattern.Flag.CASE_INSENSITIVE,
-            message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.")
+            message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com, con al menos 3 caracteres antes de la @.")
     private String correo;
 
     @NotBlank(message = "Ingresa la dirección de entrega.")
     @Size(max = 300, message = "La dirección no puede superar los 300 caracteres.")
+    @Pattern(regexp = "^(?=.*\\d).{5,}$",
+            message = "Ingresa la calle y el número (mínimo 5 caracteres).")
     private String calle;
 
-    @Size(max = 100, message = "El departamento no puede superar los 100 caracteres.")
+    @Pattern(regexp = "^$|^(?=.*\\d).{1,10}$",
+            message = "El departamento o casa debe incluir un número (máx. 10 caracteres).")
     private String departamento;
 
     @NotBlank(message = "Selecciona una región.")

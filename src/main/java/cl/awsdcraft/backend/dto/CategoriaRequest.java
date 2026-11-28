@@ -8,14 +8,14 @@ import jakarta.validation.constraints.Size;
 public class CategoriaRequest {
 
     @NotBlank(message = "Ingresa el nombre de la categoría.")
-    @Size(max = 60, message = "El nombre no puede superar los 60 caracteres.")
+    @Size(min = 3, max = 60, message = "El nombre debe tener entre 3 y 60 caracteres.")
     private String nombre;
 
     @Pattern(regexp = "^[a-z0-9-]*$", message = "El slug solo admite minúsculas, números y guiones.")
     @Size(max = 60, message = "El slug no puede superar los 60 caracteres.")
     private String slug;
 
-    @Size(max = 300, message = "La descripción no puede superar los 300 caracteres.")
+    @Size(min = 10, max = 300, message = "La descripción debe tener entre 10 y 300 caracteres.")
     private String descripcion;
 
     @Size(max = 120, message = "El nombre de la imagen no puede superar los 120 caracteres.")

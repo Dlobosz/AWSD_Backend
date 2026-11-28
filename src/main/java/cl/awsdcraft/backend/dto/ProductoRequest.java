@@ -10,11 +10,11 @@ import jakarta.validation.constraints.Size;
 public class ProductoRequest {
 
     @NotBlank(message = "Ingresa el código del producto.")
-    @Size(max = 20, message = "El código no puede superar los 20 caracteres.")
+    @Size(min = 3, max = 20, message = "El código debe tener entre 3 y 20 caracteres.")
     private String codigo;
 
     @NotBlank(message = "Ingresa el nombre.")
-    @Size(max = 100, message = "El nombre no puede superar los 100 caracteres.")
+    @Size(min = 3, max = 100, message = "El nombre debe tener entre 3 y 100 caracteres.")
     private String nombre;
 
     @NotNull(message = "Selecciona una categoría.")
@@ -40,7 +40,7 @@ public class ProductoRequest {
     private String tipoSwitch;
 
     @NotBlank(message = "Ingresa una descripción.")
-    @Size(max = 500, message = "La descripción no puede superar los 500 caracteres.")
+    @Size(min = 10, max = 500, message = "La descripción debe tener entre 10 y 500 caracteres.")
     private String descripcion;
 
     @Size(max = 120, message = "El nombre de la imagen no puede superar los 120 caracteres.")

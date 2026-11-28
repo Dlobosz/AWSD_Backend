@@ -18,16 +18,20 @@ public class UsuarioRequest {
 
     @NotBlank(message = "Ingresa el nombre.")
     @Size(max = 50, message = "El nombre no puede superar los 50 caracteres.")
+    @Pattern(regexp = "^\\s*\\p{L}[\\p{L}' -]*\\p{L}\\s*$",
+            message = "El nombre debe tener al menos 2 letras y no puede incluir números.")
     private String nombre;
 
     @NotBlank(message = "Ingresa los apellidos.")
     @Size(max = 100, message = "Los apellidos no pueden superar los 100 caracteres.")
+    @Pattern(regexp = "^\\s*\\p{L}[\\p{L}' -]*\\p{L}\\s*$",
+            message = "Los apellidos deben tener al menos 2 letras y no pueden incluir números.")
     private String apellidos;
 
     @NotBlank(message = "Ingresa el correo.")
-    @Pattern(regexp = "^[A-Za-z0-9._%+-]+@(duoc[.]cl|profesor[.]duoc[.]cl|gmail[.]com)$",
+    @Pattern(regexp = "^[A-Za-z0-9._%+-]{3,}@(duoc[.]cl|profesor[.]duoc[.]cl|gmail[.]com)$",
             flags = Pattern.Flag.CASE_INSENSITIVE,
-            message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.")
+            message = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com, con al menos 3 caracteres antes de la @.")
     private String correo;
 
     // Vacía se acepta: al editar significa "mantener la actual" (al crear, el servicio la exige).
@@ -45,6 +49,8 @@ public class UsuarioRequest {
     private String comuna;
 
     @Size(max = 300, message = "La dirección no puede superar los 300 caracteres.")
+    @Pattern(regexp = "^$|^(?=.*\\d).{5,}$",
+            message = "La dirección debe tener al menos 5 caracteres e incluir el número.")
     private String direccion;
 
     public String getRun() {
